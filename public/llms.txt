@@ -1,0 +1,7 @@
+# OpenTale
+
+> OpenTale (https://opentale.blog/) is a multi-topic blog publishing practical, beginner-friendly guides on artificial intelligence, healthy daily habits, travel, lifestyle, and personal growth.
+
+## Main Pages
+- [Home](https://opentale.blog/)
+- [All Articles](https://opentale.blog/blog.html)

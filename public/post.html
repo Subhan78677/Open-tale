@@ -24,6 +24,58 @@
   <script>
     initLayout('blog');
 
+    function injectBlogPostingSchema(post) {
+      const existing = document.getElementById('blog-posting-schema');
+      if (existing) existing.remove();
+
+      const canonicalSlug = post.slug || slug;
+      const postUrl = `https://opentale.blog/${encodeURIComponent(canonicalSlug)}`;
+      const description =
+        post.meta_description ||
+        post.excerpt ||
+        post.summary ||
+        `${post.title} – published on Open Tale.`;
+
+      const schema = {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": post.title,
+        "description": description,
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": postUrl
+        },
+        "url": postUrl,
+        "datePublished": post.created_at,
+        "dateModified": post.updated_at || post.created_at,
+        "author": {
+          "@type": "Person",
+          "name": post.author_name || "Open Tale"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Open Tale",
+          "url": "https://opentale.blog/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://opentale.blog/assets/favicon.png"
+          }
+        }
+      };
+
+      if (post.cover_image) {
+        schema.image = post.cover_image.startsWith('http')
+          ? post.cover_image
+          : `https://opentale.blog/${post.cover_image.replace(/^\/+/, '')}`;
+      }
+
+      const script = document.createElement('script');
+      script.type = 'application/ld+json';
+      script.id = 'blog-posting-schema';
+      script.textContent = JSON.stringify(schema);
+      document.head.appendChild(script);
+    }
+
     // Reads the slug from the clean URL (/my-post-slug). Old ?slug= links still work.
     const slug = new URLSearchParams(location.search).get('slug')
       || decodeURIComponent(location.pathname.replace(/^\/+|\/+$|\.html$/g, ''));
@@ -33,6 +85,7 @@
 
       const p = await api('/api/posts/' + encodeURIComponent(slug));
       document.title = p.title + ' – Open Tale';
+      injectBlogPostingSchema(p);
 
       const pageUrl = encodeURIComponent(location.href);
       const title = encodeURIComponent(p.title);
