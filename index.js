@@ -210,7 +210,7 @@ app.get('/:slug', asyncHandler(async (req, res, next) => {
 
   if (post) {
     const headInjection = buildPostHeadInjection(post, slug);
-    const html = postTemplateCache.replace(/<title>.*?<\/title>/s, headInjection);
+    const html = postTemplateCache.replace(/<title>.*?<\/title>/s, () => headInjection);
     return res.type('html').send(html);
   }
 
