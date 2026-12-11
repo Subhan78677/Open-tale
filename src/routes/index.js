@@ -7,7 +7,7 @@ const cookieParser = require('cookie-parser');
 const fs = require('fs');
 const path = require('path');
 
-const config = require('./src/config');
+const config = require('./config');
 
 // Refuse to start in production with the default login secret
 if (config.IS_PRODUCTION && config.JWT_SECRET === config.DEFAULT_JWT_SECRET) {
@@ -15,11 +15,11 @@ if (config.IS_PRODUCTION && config.JWT_SECRET === config.DEFAULT_JWT_SECRET) {
   process.exit(1);
 }
 
-const db = require('./src/db');
-const seed = require('./src/seed');
-const { mountRoutes } = require('./src/routes');
-const { errorHandler } = require('./src/middleware/errors');
-const { asyncHandler } = require('./src/utils/errors');
+const db = require('./db');
+const seed = require('./seed');
+const { mountRoutes } = require('./routes');
+const { errorHandler } = require('./middleware/errors');
+const { asyncHandler } = require('./utils/errors');
 
 const SITE_URL = 'https://opentale.blog';
 const DEFAULT_IMAGE = `${SITE_URL}/assets/favicon.png`;
