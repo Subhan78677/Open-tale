@@ -11,7 +11,14 @@ const plainExcerpt = (content) =>
   content.replace(/<[^>]+>/g, ' ').replace(/[#*!\[\]()]/g, '').replace(/\s+/g, ' ').trim().slice(0, 160) + '...';
 
 const slugify = (t) =>
-  t.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-').replace(/-+/g, '-').slice(0, 60) || 'post';
+  String(t || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, '')
+    .trim()
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 60) || 'post';
 
 const readTime = (content) =>
   Math.max(1, Math.ceil(content.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).length / 200));
@@ -56,3 +63,4 @@ module.exports = {
   normalizeTags, plainExcerpt, slugify, readTime,
   getSetting, setSetting, quotaInfo,
 };
+

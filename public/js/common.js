@@ -54,7 +54,10 @@ function emptyState(msg) {
 }
 
 function postCardHTML(p) {
-  const url = `/${encodeURIComponent(p.slug)}`;
+  const safeSlug = typeof p.slug === 'string' ? p.slug.trim() : '';
+  const url = safeSlug
+    ? `/${encodeURIComponent(safeSlug)}`
+    : `post.html?id=${encodeURIComponent(p.id)}`;
   return `
     <article class="post-card">
       <a href="${url}" class="post-card-media">${coverHTML(p.cover_image, 'Card image · 1200 × 675')}</a>
