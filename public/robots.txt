@@ -1,21 +1,32 @@
 User-agent: *
 Allow: /
-Disallow: /api/
+Allow: /api/posts/
+Disallow: /api/auth/
+Disallow: /api/admin/
 
 User-agent: OAI-SearchBot
 Allow: /
-Disallow: /api/
+Allow: /api/posts/
+Disallow: /api/auth/
+Disallow: /api/admin/
 
 User-agent: GPTBot
 Allow: /
-Disallow: /api/
+Allow: /api/posts/
+Disallow: /api/auth/
+Disallow: /api/admin/
 
 User-agent: Google-Extended
 Allow: /
-Disallow: /api/
+Allow: /api/posts/
+Disallow: /api/auth/
+Disallow: /api/admin/
 
 User-agent: PerplexityBot
 Allow: /
-Disallow: /api/
+Allow: /api/posts/
+Disallow: /api/auth/
+Disallow: /api/admin/
 
 Sitemap: https://opentale.blog/sitemap.xml
+
